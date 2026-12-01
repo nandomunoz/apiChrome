@@ -21,6 +21,7 @@ export const en = {
   footer: {
     text: "Runs on Gemini Nano, in your browser: nothing you type leaves this device.",
     builtWith: "Built with",
+    luz: "Design with LUZ",
     and: "and",
   },
   groups: {

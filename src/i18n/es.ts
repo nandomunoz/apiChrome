@@ -19,6 +19,7 @@ export const es: Messages = {
   footer: {
     text: "Funciona con Gemini Nano, en tu navegador: nada de lo que escribes sale de este dispositivo.",
     builtWith: "Hecho con",
+    luz: "Diseño con LUZ",
     and: "y",
   },
   groups: {
