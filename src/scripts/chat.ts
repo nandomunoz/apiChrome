@@ -12,10 +12,25 @@ interface Session {
 
 const KEY = "luz-ai-chat-sessions";
 
+const isMessage = (m: unknown): m is ChatMessage =>
+  typeof m === "object" &&
+  m !== null &&
+  ((m as ChatMessage).role === "user" || (m as ChatMessage).role === "assistant") &&
+  typeof (m as ChatMessage).content === "string";
+
+const isSession = (s: unknown): s is Session =>
+  typeof s === "object" &&
+  s !== null &&
+  typeof (s as Session).id === "string" &&
+  typeof (s as Session).title === "string" &&
+  Array.isArray((s as Session).messages) &&
+  (s as Session).messages.every(isMessage);
+
 function load(): Session[] {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "[]") as Session[];
-    return saved.map(({ id, title, messages }) => ({ id, title, messages }));
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    if (!Array.isArray(saved)) return [];
+    return saved.filter(isSession).map(({ id, title, messages }) => ({ id, title, messages: messages.map(({ role, content }) => ({ role, content })) }));
   } catch {
     return [];
   }
