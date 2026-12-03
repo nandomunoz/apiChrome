@@ -19,7 +19,7 @@ const targets = Object.fromEntries(LANGS.map((l) => [l, pageHref(l)]));
         saved = localStorage.getItem(key);
       } catch (e) {}
       var wanted = saved || (navigator.language || "en").slice(0, 2).toLowerCase();
-      location.replace(targets[wanted] || targets.en);
+      location.replace((Object.hasOwn(targets, wanted) && targets[wanted]) || targets.en);
     </script>
   </head>
   <body>
