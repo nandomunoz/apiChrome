@@ -120,3 +120,7 @@ tests/             Vitest: motor, fragmentación de texto y textos
 
 - [Luz DS](https://github.com/nandomunoz/luz): sistema de diseño (`@luz-ds/tokens`, `core` y `catalog`).
 - [Chrome Built-in AI](https://developer.chrome.com/docs/ai/built-in) y los [Web AI demos](https://chrome.dev/web-ai-demos/), en los que se basan las demos.
+
+## Licencia
+
+[MIT](LICENSE). Puedes usar, copiar y modificar el código, también en proyectos comerciales, siempre que mantengas el aviso de copyright.
